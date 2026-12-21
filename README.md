@@ -145,7 +145,8 @@ arch-law-rag/
 └── README.md
 ```
 
-> 협업 명세 문서는 [docs/README.md](./docs/README.md)에서 바로 확인할 수 있습니다.
+> **처음 합류했나요?** [팀원 시작 가이드 (클론 · 협업 사용 설명서)](./docs/onboarding-guide.md)부터 확인하세요.  
+> 협업 명세 문서는 [docs/README.md](./docs/README.md)에 정리되어 있습니다.
 
 ---
 

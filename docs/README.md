@@ -8,6 +8,7 @@
 
 | 문서 | 목적 | 주 작성/관리 |
 | :--- | :--- | :--- |
+| [onboarding-guide.md](./onboarding-guide.md) | 저장소 클론, 역할별(건축/개발) 시작 순서, Git 협업 규칙 및 FAQ | 공통 |
 | [chunking-and-metadata.md](./chunking-and-metadata.md) | 법령·조례·지구단위계획 문서 수집 및 조항 단위 청킹·메타데이터·버전 관리 규칙 | 개발(스키마) / 건축(원문·분할 검수) |
 | [rule-matrix-template.md](./rule-matrix-template.md) | 결정적 계산 엔진에 넣을 핵심 법규 수치 기준표 포맷 (CSV/표) | 건축(수치·조건 기입) / 개발(룰 코드 반영) |
 | [eval-set-schema.md](./eval-set-schema.md) | 15문항 검증셋(기본 5 / 예외·함정 5 / 계산·복합 5) 스키마 및 채점 기준 | 건축(문항·정답 작성) / 개발(자동 실행·채점) |
