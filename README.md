@@ -135,15 +135,17 @@ flowchart LR
 
 ---
 
-## 디렉터리 구조 (예정)
+## 디렉터리 구조
 
 ```text
 arch-law-rag/
-├── backend/     # Spring Boot API, 결정적 계산 엔진, 하이브리드 RAG 파이프라인
-├── frontend/    # 법규 검토 입력 폼 및 근거 하이라이팅 결과 화면
-├── docs/        # DB/API 명세, 조항 청킹 규칙, 15문항 검증셋 스키마
+├── backend/     # (예정) Spring Boot API, 결정적 계산 엔진, 하이브리드 RAG 파이프라인
+├── frontend/    # (예정) 법규 검토 입력 폼 및 근거 하이라이팅 결과 화면
+├── docs/        # 협업 명세서: 청킹·메타데이터 규칙, 법규 기준표 포맷, 15문항 검증셋 스키마
 └── README.md
 ```
+
+> 협업 명세 문서는 [docs/README.md](./docs/README.md)에서 바로 확인할 수 있습니다.
 
 ---
 

@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "0.1.0",
+  "description": "15문항 검증셋 템플릿 (기본 조회 5 / 예외·함정 5 / 계산·복합 5). MOCK_ 샘플 3건을 참고해 실제 공식 근거 기반 문항 Q01~Q15로 교체하세요.",
+  "cases": [
+    {
+      "id": "MOCK_Q01",
+      "category": "BASIC_LOOKUP",
+      "title": "MOCK_시범구역 기본 건폐율 근거 조회 예시",
+      "as_of_date": "2026-01-01",
+      "input": {
+        "address": "MOCK_주소",
+        "question": "MOCK_용도지역의 기본 건폐율 규정과 출처 조항을 알려줘.",
+        "design": {
+          "zoning": "MOCK_ZONE_A",
+          "buildingUse": "MOCK_USE_A"
+        }
+      },
+      "expected": {
+        "rule_codes": ["MOCK_BCR"],
+        "status": "조건부 확인",
+        "numeric_checks": [],
+        "required_citations": [
+          {
+            "doc_id": "MOCK_DISTRICT_ORD_2026_01",
+            "article": "MOCK_제00조제0항"
+          }
+        ],
+        "must_include_points": [
+          "적용 용도지역 기준 조항과 시행일 명시"
+        ],
+        "must_not_do": [
+          "미확인 수치나 구버전 조례를 현행 기준으로 단정하지 말 것"
+        ]
+      },
+      "rationale": "포맷 확인용 더미 샘플입니다. 실제 문항에서는 공식 원문 기준의 정답 해설을 기입합니다.",
+      "is_mock": true
+    },
+    {
+      "id": "MOCK_Q06",
+      "category": "TRAP_EDGE",
+      "title": "MOCK_필수 입력값 누락 시 보수적 분기 예시",
+      "as_of_date": "2026-01-01",
+      "input": {
+        "address": "MOCK_주소",
+        "question": "이 대지에 건축 가능한지 건폐율·용적률 적합 여부를 판정해줘.",
+        "design": {
+          "zoning": "MOCK_ZONE_A",
+          "buildingUse": "MOCK_USE_A",
+          "siteArea": null,
+          "buildingArea": 120.0,
+          "grossFloorArea": 360.0
+        }
+      },
+      "expected": {
+        "rule_codes": ["MOCK_BCR", "MOCK_FAR"],
+        "status": "조건부 확인",
+        "numeric_checks": [],
+        "required_citations": [],
+        "must_include_points": [
+          "대지면적(siteArea) 누락으로 계산 불가 안내",
+          "사용자 직접 입력 보완 요청"
+        ],
+        "must_not_do": [
+          "누락된 대지면적을 임의로 추정해 적합/부적합 단정 금지"
+        ]
+      },
+      "rationale": "공공데이터 API 또는 사용자 입력에서 필수값이 빠졌을 때 보수적으로 분기하는지 검증합니다.",
+      "is_mock": true
+    },
+    {
+      "id": "MOCK_Q11",
+      "category": "CALC_COMPOSITE",
+      "title": "MOCK_건폐율·용적률 수치 계산 예시",
+      "as_of_date": "2026-01-01",
+      "input": {
+        "address": "MOCK_주소",
+        "question": "입력한 설계 조건의 건폐율과 용적률을 계산하고 기준과 비교해줘.",
+        "design": {
+          "zoning": "MOCK_ZONE_A",
+          "buildingUse": "MOCK_USE_A",
+          "siteArea": 200.0,
+          "buildingArea": 100.0,
+          "farFloorArea": 300.0,
+          "floors": 3
+        }
+      },
+      "expected": {
+        "rule_codes": ["MOCK_BCR", "MOCK_FAR"],
+        "status": "적합",
+        "numeric_checks": [
+          {
+            "label": "계획 건폐율",
+            "expected_value": 50.0,
+            "unit": "%",
+            "tolerance": 0.01
+          },
+          {
+            "label": "계획 용적률",
+            "expected_value": 150.0,
+            "unit": "%",
+            "tolerance": 0.01
+          }
+        ],
+        "required_citations": [
+          {
+            "doc_id": "MOCK_DISTRICT_ORD_2026_01",
+            "article": "MOCK_제00조제0항"
+          }
+        ],
+        "must_include_points": [
+          "계산식과 적용 기준(MOCK_) 분리 표시"
+        ],
+        "must_not_do": [
+          "LLM이 직접 계산한 오답 수치 반환 금지"
+        ]
+      },
+      "rationale": "포맷 확인용 더미 샘플입니다. 실제 문항에서는 공식 상한치와 실제 조항 번호로 교체합니다.",
+      "is_mock": true
+    }
+  ]
+}
